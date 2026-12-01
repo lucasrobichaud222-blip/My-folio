@@ -12,7 +12,7 @@ Facts about Cloudflare, Astro and Web3Forms were looked up on 2026-11-30 ([Cloud
 
 ## Progress
 
-- [ ] Step 0 — Check the tools
+- [x] Step 0 — Check the tools
 - [ ] Step 1 — Three style prototypes
 - [ ] Step 2 — Choose and refine the style
 - [ ] Step 3 — Project skeleton, online from day one
@@ -148,7 +148,7 @@ My-folio/
 
 **Build:**
 - Check that Node.js (22.23.4 or newer, even-numbered versions only), Git and the GitHub command line tool are installed.
-- Create a free Cloudflare account and a free Web3Forms access key (I do these two myself, in my browser).
+- Create a free Cloudflare account (I do this myself, in my browser).
 
 **Check:** `node -v` shows a suitable version, `git --version` and `gh auth status` work, and I can sign in to Cloudflare.
 
@@ -255,6 +255,7 @@ My-folio/
 **Goal:** people can reach me.
 
 **Build:**
+- Create a free Web3Forms access key, giving it the address of the published site (I do this myself, in my browser).
 - A form with name, email and message, sent to Web3Forms.
 - Spam protection (a hidden "honeypot" field, plus Web3Forms' captcha if spam appears).
 - Clear "sent" and "something went wrong" messages in both languages.
