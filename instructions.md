@@ -13,7 +13,7 @@ Facts about Cloudflare, Astro and Web3Forms were looked up on 2026-11-30 ([Cloud
 ## Progress
 
 - [x] Step 0 — Check the tools
-- [ ] Step 1 — Three style prototypes
+- [x] Step 1 — Three style prototypes
 - [ ] Step 2 — Choose and refine the style
 - [ ] Step 3 — Project skeleton, online from day one
 - [ ] Step 4 — Two languages, menu and empty sections

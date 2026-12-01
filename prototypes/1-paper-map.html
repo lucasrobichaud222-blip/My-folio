@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 1 · Paper map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Caveat:wght@600&family=Karla:wght@400;700&display=swap">
+<style>
+  :root { --paper:#f1e7cf; --ink:#2f2a1f; --forest:#2f5d43; --route:#d9531e; --contour:#a9825166; --card:#fbf5e6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { background: var(--paper); color: var(--ink); font: 17px/1.5 Karla, system-ui, sans-serif; overflow-x: hidden; }
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 3; height: 56px; display: flex; align-items: center; gap: 20px; padding: 0 16px; background: var(--paper); border-bottom: 3px double var(--ink); }
+  nav b { font: 800 20px Fraunces, serif; white-space: nowrap; }
+  nav ul { display: flex; gap: 4px; margin-left: auto; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  nav a { display: block; padding: 6px 10px; color: var(--ink); text-decoration: none; white-space: nowrap; border-radius: 99px; }
+  nav a[aria-current] { background: var(--forest); color: var(--card); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--route); outline-offset: 2px; }
+  #map { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; }
+  main { position: relative; z-index: 1; overflow: clip; } /* hidden stamps are scaled up: don't let them widen phones */
+  section { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 90px 7vw; }
+  section:nth-child(even) { justify-content: flex-end; }
+  .card { position: relative; width: min(480px, 100%); background: var(--card); border: 1.5px solid var(--ink); box-shadow: 8px 8px 0 #2f2a1f22; padding: 32px; }
+  .note { font: 600 24px Caveat, cursive; color: var(--route); }
+  h1, h2 { font-family: Fraunces, serif; line-height: 1.05; margin: 4px 0 14px; }
+  h1 { font-size: clamp(42px, 7vw, 68px); font-weight: 800; }
+  h2 { font-size: clamp(30px, 4.5vw, 42px); }
+  .stamp { position: absolute; top: -22px; right: -12px; padding: 4px 12px; border: 3px double var(--route); color: var(--route); background: var(--card); font-weight: 700; letter-spacing: .15em; text-transform: uppercase; font-size: 13px; transform: rotate(8deg) scale(2); opacity: 0; transition: .35s cubic-bezier(.2,1.6,.4,1); }
+  .reached .stamp { opacity: 1; transform: rotate(8deg) scale(1); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 14px 0; }
+  .tags li { border: 1px dashed var(--forest); color: var(--forest); padding: 2px 10px; font-weight: 700; font-size: 14px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
+  dt { font: 800 18px Fraunces, serif; color: var(--forest); }
+  button { font: 700 16px Karla, sans-serif; background: var(--forest); color: var(--card); border: 0; padding: 12px 20px; cursor: pointer; margin-top: 8px; }
+  svg.photo { display: block; width: 100%; background: #e6d8b6; border: 8px solid #fff; transform: rotate(-1.5deg); margin: 8px 0; }
+  dialog { margin: auto; width: min(640px, 94vw); background: var(--card); color: var(--ink); border: 2px solid var(--ink); padding: 32px; }
+  dialog::backdrop { background: #2f2a1fcc; }
+  .flag { transform: scale(0); transform-box: fill-box; transform-origin: left bottom; transition: transform .4s cubic-bezier(.2,1.8,.4,1); }
+  .flag.up { transform: scale(1); }
+  @media (max-width: 760px) {
+    nav b { display: none; }
+    nav ul { margin-left: 0; }
+    section { padding: 80px 16px 40px 72px; }
+    .card { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<nav>
+  <b>⛰ Your Name</b>
+  <ul>
+    <li><a href="#intro">Start</a></li><li><a href="#projects">Projects</a></li><li><a href="#achievements">Achievements</a></li>
+    <li><a href="#career">Career</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<svg id="map" aria-hidden="true"></svg>
+<main>
+  <section id="intro"><div class="card"><span class="stamp">Base camp</span>
+    <p class="note">Field journal, page 1</p>
+    <h1>I build things that work.</h1>
+    <p>Sample intro: one sentence about who you are. Scroll to follow the route ↓</p>
+  </div></section>
+  <section id="projects"><div class="card"><span class="stamp">Reached</span>
+    <p class="note">Checkpoint 2 · Projects</p>
+    <h2>Sample project</h2>
+    <svg class="photo" viewBox="0 0 400 160" role="img" aria-label="Sample sketch of a dashboard"><g fill="none" stroke="#2f5d43" stroke-width="3"><rect x="20" y="20" width="110" height="50"/><rect x="145" y="20" width="110" height="50"/><rect x="270" y="20" width="110" height="50"/><rect x="20" y="85" width="360" height="60"/><path stroke="#d9531e" d="M30 130 90 112 150 125 220 98 290 110 370 92"/></g></svg>
+    <p>Turns messy data into one clear screen.</p>
+    <ul class="tags"><li>TypeScript</li><li>Data</li><li>Web</li></ul>
+    <button id="open">Open field notes</button>
+  </div></section>
+  <section id="achievements"><div class="card"><span class="stamp">Reached</span>
+    <p class="note">Checkpoint 3 · Achievements &amp; skills</p>
+    <h2>Gear in the pack</h2>
+    <ul class="tags"><li>Websites</li><li>Automation</li><li>Bots</li><li>Data</li><li>Problem solving</li></ul>
+    <p>Each one gets a small illustration in the real site.</p>
+  </div></section>
+  <section id="career"><div class="card"><span class="stamp">Reached</span>
+    <p class="note">Checkpoint 4 · Career</p>
+    <h2>The road so far</h2>
+    <dl><dt>2020</dt><dd>Sample first role</dd><dt>2023</dt><dd>Sample next step</dd><dt>Now</dt><dd>Sample current mission</dd></dl>
+  </div></section>
+  <section id="services"><div class="card"><span class="stamp">Reached</span>
+    <p class="note">Checkpoint 5 · Services</p>
+    <h2>What I can build for you</h2>
+    <dl><dt>I</dt><dd>Websites</dd><dt>II</dt><dd>Automations</dd><dt>III</dt><dd>Data tools</dd></dl>
+  </div></section>
+  <section id="contact"><div class="card"><span class="stamp">Summit</span>
+    <p class="note">Checkpoint 6 · Contact</p>
+    <h2>Let's plan the next expedition.</h2>
+    <button>Send me a message</button>
+  </div></section>
+</main>
+<dialog id="notes">
+  <p class="note">Field notes</p><h2>Sample project</h2>
+  <p>Here: the story, your role, screenshots and the interactive demo.</p>
+  <form method="dialog"><button>Back to the map</button></form>
+</dialog>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const map = document.getElementById('map');
+const sections = [...document.querySelectorAll('main section')];
+const links = [...document.querySelectorAll('nav a')];
+const el = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); map.append(n); return n; };
+
+// Topographic lines: marching squares over a few random hills (fixed seed, so the map never changes).
+function contours(w, h) {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const hills = Array.from({ length: Math.ceil(h / 300) }, (_, i) => [rnd() * w, i * 300 + rnd() * 300, 130 + rnd() * 220, rnd() < .25 ? -.8 : 1]);
+  const f = (x, y) => { const u = x + 28 * Math.sin(y / 61), v = y + 28 * Math.sin(x / 77); // bend the circles so hills look natural
+    return hills.reduce((s, [px, py, r, a]) => s + a * Math.exp(-((u - px) ** 2 + (v - py) ** 2) / (r * r)), 0); };
+  const c = 14, cols = Math.ceil(w / c) + 1, rows = Math.ceil(h / c) + 1;
+  const g = Array.from({ length: rows }, (_, j) => Array.from({ length: cols }, (_, i) => f(i * c, j * c)));
+  let d = '';
+  for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+    const p = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]];
+    for (let L = -.45; L < 1.6; L += .17) {
+      const cut = [];
+      for (let e = 0; e < 4; e++) {
+        const [ax, ay] = p[e], [bx, by] = p[(e + 1) % 4], a = g[ay][ax], b = g[by][bx];
+        if ((a > L) !== (b > L)) { const t = (L - a) / (b - a); cut.push(((ax + (bx - ax) * t) * c).toFixed(1) + ' ' + ((ay + (by - ay) * t) * c).toFixed(1)); }
+      }
+      for (let k = 0; k + 1 < cut.length; k += 2) d += `M${cut[k]}L${cut[k + 1]}`;
+    }
+  }
+  return d;
+}
+
+let route, marker, total = 0, points = [], flags = [];
+function build() {
+  map.replaceChildren();
+  const w = document.documentElement.clientWidth, h = document.querySelector('main').offsetHeight, phone = w <= 760;
+  map.setAttribute('width', w); map.setAttribute('height', h);
+  el('path', { d: contours(w, h), fill: 'none', stroke: 'var(--contour)', 'stroke-width': 1.2 });
+  points = sections.map((s, i) => [phone ? (i % 2 ? 48 : 26) : w * (i % 2 ? .24 : .76), s.offsetTop + s.offsetHeight / 2]);
+  const d = points.reduce((d, [x, y], i) => {
+    if (!i) return `M${x} ${y}`;
+    const [px, py] = points[i - 1], m = (py + y) / 2;
+    return d + `C${px} ${m} ${x} ${m} ${x} ${y}`;
+  }, '');
+  el('path', { d, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-dasharray': '2 10', opacity: .6 });
+  route = el('path', { d, fill: 'none', stroke: 'var(--route)', 'stroke-width': 5, 'stroke-linecap': 'round' });
+  total = route.getTotalLength(); route.style.strokeDasharray = total;
+  flags = points.map(([x, y]) => {
+    el('circle', { cx: x, cy: y, r: 10, fill: 'var(--card)', stroke: 'var(--ink)', 'stroke-width': 2.5 });
+    const f = el('g', { class: 'flag' });
+    f.innerHTML = `<path d="M${x} ${y}v-46" stroke="#2f2a1f" stroke-width="3"/><path d="M${x} ${y - 46}l30 9-30 11z" fill="#2f5d43"/>`;
+    return f;
+  });
+  marker = el('g', {});
+  marker.innerHTML = '<circle r="16" fill="#d9531e" opacity=".25"/><circle r="8" fill="#d9531e" stroke="#fbf5e6" stroke-width="3"/>';
+  update();
+}
+
+function update() {
+  const y = Math.min(Math.max(scrollY + innerHeight / 2, points[0][1]), points.at(-1)[1]);
+  let lo = 0, hi = total; // the route only goes down, so binary-search the length at height y
+  for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; route.getPointAtLength(m).y < y ? lo = m : hi = m; }
+  route.style.strokeDashoffset = total - lo;
+  const p = route.getPointAtLength(lo);
+  marker.setAttribute('transform', `translate(${p.x} ${p.y})`);
+  let current = 0;
+  points.forEach(([, py], i) => {
+    if (y >= py - innerHeight * .3) { flags[i].classList.add('up'); sections[i].classList.add('reached'); current = i; }
+  });
+  links.forEach((a, i) => a.toggleAttribute('aria-current', i === current));
+  const a = links[current], ul = a.closest('ul');
+  ul.scrollLeft = a.offsetLeft - ul.offsetLeft - ul.clientWidth / 2 + a.offsetWidth / 2;
+}
+
+document.getElementById('open').onclick = () => document.getElementById('notes').showModal();
+addEventListener('scroll', update, { passive: true });
+let timer; new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(build, 150); }).observe(document.querySelector('main'));
+build();
+</script>
+</body>
+</html>

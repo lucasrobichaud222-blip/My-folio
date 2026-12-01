@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 3 · Pixel map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap">
+<style>
+  :root { --box:#1b1f3b; --edge:#f4f1de; --gold:#ffd166; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { background: #3b8a4a; color: var(--edge); font: 19px/1.4 "Pixelify Sans", ui-monospace, monospace; font-variant-ligatures: none; } /* the font draws "fi" as "A" */
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 3; display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 12px; background: var(--box); border-bottom: 4px solid var(--edge); }
+  nav b { color: var(--gold); font-size: 21px; white-space: nowrap; }
+  nav ul { display: flex; gap: 4px; margin-left: auto; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  nav a { display: block; padding: 3px 10px; color: var(--edge); text-decoration: none; white-space: nowrap; }
+  nav a[aria-current] { background: var(--gold); color: var(--box); }
+  a:focus-visible, button:focus-visible { outline: 3px dashed var(--gold); outline-offset: 2px; }
+  #bag { position: fixed; z-index: 2; top: 68px; right: 12px; display: flex; gap: 6px; list-style: none; }
+  #bag li { width: 40px; height: 40px; display: grid; place-items: center; background: var(--box); border: 3px solid var(--edge); }
+  #bag li span { filter: grayscale(1) brightness(0); opacity: .35; }
+  #bag li.got span { filter: none; opacity: 1; animation: pop .4s steps(4); }
+  @keyframes pop { from { transform: scale(2); } }
+  main { position: relative; z-index: 1; }
+  section { min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; justify-content: center; padding: 70px 12px 24px; }
+  .box { width: min(720px, 100%); padding: 18px 22px; background: var(--box); border: 4px solid var(--edge); box-shadow: 0 0 0 4px var(--box), 0 10px 0 4px #0006; }
+  .who { color: var(--gold); }
+  h1, h2 { line-height: 1.1; margin: 2px 0 8px; }
+  h1 { font-size: clamp(30px, 6vw, 46px); }
+  h2 { font-size: clamp(24px, 4.5vw, 32px); }
+  .items { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 8px; }
+  .items li { border: 2px solid #f4f1de66; padding: 2px 10px; }
+  button { margin-top: 12px; font: 700 19px "Pixelify Sans", monospace; background: var(--gold); color: var(--box); border: 0; box-shadow: 0 4px 0 #a9741f; padding: 8px 18px; cursor: pointer; }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 #a9741f; }
+  dialog { margin: auto; width: min(640px, 94vw); padding: 28px; background: var(--box); color: var(--edge); border: 4px solid var(--edge); }
+  dialog::backdrop { background: #000b; }
+  @media (max-width: 760px) { nav b { display: none; } nav ul { margin-left: 0; } body { font-size: 17px; } #bag { gap: 4px; } #bag li { width: 34px; height: 34px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<nav>
+  <b>★ YOUR NAME</b>
+  <ul>
+    <li><a href="#intro">Start</a></li><li><a href="#projects">Projects</a></li><li><a href="#achievements">Achievements</a></li>
+    <li><a href="#career">Career</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<ul id="bag" aria-hidden="true"><li><span>⛺</span></li><li><span>🧰</span></li><li><span>🏅</span></li><li><span>🧭</span></li><li><span>🔨</span></li><li><span>🔥</span></li></ul>
+<main>
+  <section id="intro"><div class="box">
+    <p class="who">The Builder · Level 1</p>
+    <h1>I build things that work.</h1>
+    <p>Sample intro: one sentence about who you are. Scroll to walk ▼</p>
+  </div></section>
+  <section id="projects"><div class="box">
+    <p class="who">Quest 2 · Projects</p>
+    <h2>Sample project</h2>
+    <p>Turns messy data into one clear screen.</p>
+    <button id="open">▶ Play it</button>
+  </div></section>
+  <section id="achievements"><div class="box">
+    <p class="who">Quest 3 · Achievements &amp; skills</p>
+    <h2>Inventory unlocked</h2>
+    <ul class="items"><li>Websites</li><li>Automation</li><li>Bots</li><li>Data</li><li>Problem solving</li></ul>
+  </div></section>
+  <section id="career"><div class="box">
+    <p class="who">Quest 4 · Career</p>
+    <h2>Quest log</h2>
+    <ul class="items"><li>2020 · Sample first role</li><li>2023 · Sample next step</li><li>Now · Current mission</li></ul>
+  </div></section>
+  <section id="services"><div class="box">
+    <p class="who">Quest 5 · Services</p>
+    <h2>The workshop is open</h2>
+    <ul class="items"><li>Websites</li><li>Automations</li><li>Data tools</li></ul>
+  </div></section>
+  <section id="contact"><div class="box">
+    <p class="who">Final camp · Contact</p>
+    <h2>Join me by the fire?</h2>
+    <button>▶ Send a message</button>
+  </div></section>
+</main>
+<dialog id="demo">
+  <p class="who">Demo room</p><h2>Sample project</h2>
+  <p>Here: the story, your role, screenshots and the playable demo.</p>
+  <form method="dialog"><button>◀ Back to the map</button></form>
+</dialog>
+<script>
+const cv = document.querySelector('canvas'), g = cv.getContext('2d');
+const sections = [...document.querySelectorAll('main section')];
+const links = [...document.querySelectorAll('nav a')];
+const slots = [...document.querySelectorAll('#bag li')];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const T = 16, COLS = 80, ROWS = 120;
+const STOPS = [40, 34, 46, 35, 45, 40].map((x, i) => [x, 18 + 16 * i]);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+// Walking route: down, across, down between each stop.
+const path = STOPS.flatMap(([x, y], i) => { if (!i) return [[x, y]]; const [px, py] = STOPS[i - 1], m = (py + y) / 2; return [[px, m], [x, m], [x, y]]; });
+
+// Paint the whole world once.
+const world = document.createElement('canvas'); world.width = COLS * T; world.height = ROWS * T;
+const w = world.getContext('2d');
+const px = (c, x, y, wd, ht) => { w.fillStyle = c; w.fillRect(x, y, wd, ht); };
+const hash = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); };
+const nearPath = (x, y) => path.slice(1).some(([bx, by], i) => { const [ax, ay] = path[i]; return x >= Math.min(ax, bx) - 2 && x <= Math.max(ax, bx) + 2 && y >= Math.min(ay, by) - 2 && y <= Math.max(ay, by) + 2; });
+const nearStop = (x, y) => STOPS.some(([sx, sy]) => Math.abs(x - sx) < 8 && y > sy - 7 && y < sy + 3);
+for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+  const X = x * T, Y = y * T, r = hash(x, y), land = Math.sin(x * .23 + y * .11) + Math.sin(x * .09 - y * .21);
+  px(r < .5 ? '#4e9f50' : '#55a856', X, Y, T, T);
+  if (r > .82) { px('#7cc462', X + 3, Y + 5, 2, 3); px('#7cc462', X + 10, Y + 10, 2, 3); }
+  if (r > .975) px(r > .988 ? '#ffd166' : '#ff8fa3', X + 6, Y + 6, 4, 4);
+  if (nearPath(x, y) || nearStop(x, y)) continue;
+  if (land < -1.15) { px('#2f7fc4', X, Y, T, T); if (r > .6) px('#8fd0f5', X + 3, Y + 7, 7, 2); }
+  else if (land < -.95) px('#e8d290', X, Y, T, T);
+  else if (land > 1.25) { px('#6f6a75', X + 1, Y + 8, 14, 8); px('#8d8894', X + 3, Y + 4, 10, 5); px('#f4f1de', X + 6, Y + 1, 4, 4); }
+  else if (r < .22 + .2 * land) { px('#5a3d2b', X + 6, Y + 10, 4, 6); px('#1f5c38', X + 1, Y + 6, 14, 6); px('#27734a', X + 3, Y + 2, 10, 6); px('#2f8a58', X + 6, Y, 4, 3); }
+}
+path.slice(1).forEach(([bx, by], i) => {
+  const [ax, ay] = path[i];
+  const X = Math.min(ax, bx) * T, Y = Math.min(ay, by) * T, wd = (Math.abs(bx - ax) + 1) * T, ht = (Math.abs(by - ay) + 1) * T;
+  px('#c99a5b', X, Y, wd, ht);
+  for (let y = Y; y < Y + ht; y += 5) for (let x = X; x < X + wd; x += 5) if (hash(x, y) > .9) px('#a97c46', x, y, 3, 2);
+});
+
+// Sprites: one letter per block.
+const PAL = { w:'#8a5a34', d:'#4a2f1d', r:'#c8452f', s:'#a9a4b0', y:'#ffd166', g:'#6b7d3a', G:'#46531f', b:'#7fc8f8', k:'#1b1f3b', o:'#ff8c32', f:'#f2c39b', c:'#f4f1de' };
+const BUILDS = [
+  ['.....rr.....','.....r......','.....g......','....ggg.....','...ggGgg....','..ggGGGgg...','.ggGGkGGgg..','ggGGkkkGGgg.'],
+  ['.....rr.....','...rrrrrr...','.rrrrrrrrrr.','rrrrrrrrrrrr','.wwwwwwwwww.','.wbbwwwwbbw.','.wbbwddwbbw.','.wwwwddwwww.','.wwwwddwwww.'],
+  ['....yy....','...yyyy...','..yyyyyy..','...yyyy...','..y....y..','....ss....','...ssss...','..ssssss..'],
+  ['..rrrrrr..','.rrrrrrrr.','.wbwwwwbw.','.wwwwwwww.','..w.ww.w..','..ww..ww..','..w.ww.w..','..ww..ww..','.ww....ww.'],
+  ['.........ss.','.........ss.','..rrrrrrrss.','.rrrrrrrrrr.','.ssssssssss.','.sbbsooosbs.','.sbbsoyosbs.','.sssskkksss.'],
+  ['.....y....','....yo....','....yoy...','...yooy...','..yoroy...','..orrroo..','.wwwrrwww.','...wwww...','.ww....ww.']
+];
+const HERO = [
+  ['..GGGG..','.GGGGGG.','..ffff..','..fkfk..','.gggggg.','fggggggf','.ggyygg.','..GGGG..','..d..d..','.dd..dd.'],
+  ['..GGGG..','.GGGGGG.','..ffff..','..fkfk..','.gggggg.','fggggggf','.ggyygg.','..GGGG..','...dd...','..dddd..']
+];
+function sprite(rows, x, y, size, count = Infinity) { // x, y = bottom centre; blocks appear bottom row first
+  let n = 0;
+  for (let j = rows.length - 1; j >= 0; j--) [...rows[j]].forEach((ch, i) => {
+    if (ch === '.' || n++ >= count) return;
+    g.fillStyle = PAL[ch]; g.fillRect(x + (i - rows[0].length / 2) * size, y - (rows.length - j) * size, size, size);
+  });
+}
+
+let scale;
+function resize() {
+  scale = innerWidth <= 760 ? 2 : Math.max(3, Math.ceil(innerWidth / (COLS * T / 1.5)));
+  cv.width = Math.ceil(innerWidth / scale); cv.height = Math.ceil(innerHeight / scale);
+  draw();
+}
+function progress() {
+  let i = 0; while (i < sections.length - 1 && scrollY >= sections[i + 1].offsetTop - 2) i++;
+  const next = sections[i + 1];
+  return next ? i + clamp((scrollY - sections[i].offsetTop) / (next.offsetTop - sections[i].offsetTop)) : i;
+}
+function heroAt(pos) {
+  const i = Math.min(Math.floor(pos), STOPS.length - 2), seg = path.slice(i * 3, i * 3 + 4);
+  const lens = seg.slice(1).map(([x, y], k) => Math.abs(x - seg[k][0]) + Math.abs(y - seg[k][1]));
+  let d = clamp(pos - i) * lens.reduce((a, b) => a + b), k = 0;
+  const step = Math.floor(d * 1.5) % 2;
+  while (k < 2 && d > lens[k]) d -= lens[k++];
+  const t = d / lens[k];
+  return [seg[k][0] + (seg[k + 1][0] - seg[k][0]) * t, seg[k][1] + (seg[k + 1][1] - seg[k][1]) * t, step];
+}
+const best = STOPS.map(() => 0); // once built, stays built
+function draw() {
+  let pos = progress(); if (calm.matches) pos = Math.round(pos);
+  const [hx, hy, step] = heroAt(pos);
+  const camX = Math.round(clamp((hx + .5) * T - cv.width / 2, 0, world.width - cv.width));
+  const camY = Math.round(clamp((hy + .5) * T - cv.height * .4, 0, world.height - cv.height));
+  g.drawImage(world, -camX, -camY);
+  STOPS.forEach(([x, y], i) => {
+    best[i] = Math.max(best[i], clamp((pos - i + .7) / .7));
+    const blocks = BUILDS[i].join('').replaceAll('.', '').length;
+    sprite(BUILDS[i], (x + (i % 2 ? 4 : -3)) * T - camX, y * T - camY, 5, Math.floor(best[i] * blocks));
+    slots[i].classList.toggle('got', best[i] === 1);
+  });
+  g.fillStyle = '#0004'; g.fillRect((hx + .5) * T - camX - 7, (hy + 1) * T - camY - 3, 14, 4);
+  sprite(HERO[step], Math.round((hx + .5) * T - camX), Math.round((hy + 1) * T - camY - 1), 2);
+  g.fillStyle = `rgba(27,20,80,${clamp((pos - 2.5) / 2.5) * .45})`; g.fillRect(0, 0, cv.width, cv.height); // dusk falls
+  if (best[5]) { // the campfire glows through the dusk
+    const fx = (STOPS[5][0] + 4) * T - camX, fy = STOPS[5][1] * T - camY;
+    const glow = g.createRadialGradient(fx, fy - 20, 4, fx, fy - 20, 90);
+    glow.addColorStop(0, `rgba(255,160,60,${.45 * best[5]})`); glow.addColorStop(1, 'rgba(255,160,60,0)');
+    g.fillStyle = glow; g.fillRect(fx - 90, fy - 110, 180, 180);
+    sprite(BUILDS[5], fx, fy, 5, Math.floor(best[5] * BUILDS[5].join('').replaceAll('.', '').length));
+  }
+  const current = Math.round(pos);
+  links.forEach((a, i) => a.toggleAttribute('aria-current', i === current));
+  const a = links[current], ul = a.closest('ul');
+  ul.scrollLeft = a.offsetLeft - ul.offsetLeft - ul.clientWidth / 2 + a.offsetWidth / 2;
+}
+let queued = false;
+addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } }, { passive: true });
+addEventListener('resize', resize);
+document.getElementById('open').onclick = () => document.getElementById('demo').showModal();
+resize();
+</script>
+</body>
+</html>
