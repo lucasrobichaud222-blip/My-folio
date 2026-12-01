@@ -103,7 +103,7 @@ My-folio/
 ├── instructions.md          this plan
 ├── README.md                short description of the project
 ├── design.md                the chosen style: colors, fonts, motion (Step 2)
-├── prototypes/              the 3 style trials (Step 1)
+├── prototype/               style trials (Steps 1 and 2)
 ├── package.json
 ├── astro.config.mjs         Astro settings, including the two languages
 ├── wrangler.jsonc           Cloudflare settings
@@ -160,7 +160,7 @@ My-folio/
 
 **Build:**
 - First, talk with me: what should visitors remember, websites I love or dislike, colors, mood, how playful it can be while still convincing employers and clients.
-- Then make **3 clearly different prototypes** in `prototypes/`, each a single HTML file showing the intro, the menu, one project and the scroll effect that makes it memorable. One of them explores **pixel art / playful**.
+- Then make **3 clearly different prototypes** in `prototype/`, each a single HTML file showing the intro, the menu, one project and the scroll effect that makes it memorable. One of them explores **pixel art / playful**.
 - Use sample text only (no personal data needed yet).
 
 **Check:** each file opens in my browser, on computer and phone width, and the three feel truly different.
